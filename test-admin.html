@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard Test</title>
+    <link rel="stylesheet" href="assets/css/modern.css">
+    <link rel="stylesheet" href="admin/dashboard.css">
+    <style>
+        body { margin: 0; padding: 0; }
+        .dashboard { min-height: 100vh; }
+    </style>
+</head>
+<body>
+    <!-- Modern Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a class="brand" href="index.html">
+                <div class="brand-icon">⚡</div>
+                <span class="brand-text">EV Charge Admin</span>
+            </a>
+            <div class="nav-links">
+                <a href="#" id="logoutBtn" class="logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Admin Panel</div>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-tab="overview">
+                        <span class="nav-icon">📊</span>
+                        <span>Overview</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-tab="stations">
+                        <span class="nav-icon">🏢</span>
+                        <span>Stations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-tab="slots">
+                        <span class="nav-icon">🔌</span>
+                        <span>Slots</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-tab="bookings">
+                        <span class="nav-icon">📅</span>
+                        <span>Bookings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-tab="users">
+                        <span class="nav-icon">👥</span>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-tab="history">
+                        <span class="nav-icon">📋</span>
+                        <span>History</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Admin Console</h1>
+                <p class="dashboard-subtitle">Manage your EV charging system</p>
+            </div>
+            
+            <!-- Overview Section -->
+            <section class="card tab-content active" id="overviewSection">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">📊</span>
+                        System Overview
+                    </h2>
+                </div>
+                <div id="overviewStats" class="table-container">
+                    <p>Overview content will be loaded here</p>
+                </div>
+            </section>
+
+            <!-- Stations Section -->
+            <section class="card tab-content" id="stationsSection">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">🏢</span>
+                        Manage Stations
+                    </h2>
+                </div>
+                <div id="stationsList" class="table-container">
+                    <p>Stations content will be loaded here</p>
+                </div>
+            </section>
+
+            <!-- Slots Section -->
+            <section class="card tab-content" id="slotsSection">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">🔌</span>
+                        Manage Slots
+                    </h2>
+                </div>
+                <div id="slotsList" class="table-container">
+                    <p>Slots content will be loaded here</p>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section class="card tab-content" id="bookingsSection">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">📅</span>
+                        Pending Bookings
+                    </h2>
+                </div>
+                <div id="bookingsList" class="table-container">
+                    <p>Bookings content will be loaded here</p>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section class="card tab-content" id="usersSection">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">👥</span>
+                        User Management
+                    </h2>
+                </div>
+                <div id="usersList" class="table-container">
+                    <p>Users content will be loaded here</p>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="card tab-content" id="historySection">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span class="card-icon">📋</span>
+                        Booking History
+                    </h2>
+                </div>
+                <div id="historyList" class="table-container">
+                    <p>History content will be loaded here</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Simple tab switching test
+        const sections = {
+            overview: document.getElementById('overviewSection'),
+            stations: document.getElementById('stationsSection'),
+            slots: document.getElementById('slotsSection'),
+            bookings: document.getElementById('bookingsSection'),
+            users: document.getElementById('usersSection'),
+            history: document.getElementById('historySection')
+        };
+
+        function showTab(tab) {
+            console.log('Switching to tab:', tab);
+            
+            // Hide all sections
+            Object.entries(sections).forEach(([key, element]) => {
+                if (element) {
+                    if (key === tab) {
+                        element.style.display = 'block';
+                        element.classList.add('active');
+                        console.log('Showing section:', key);
+                    } else {
+                        element.style.display = 'none';
+                        element.classList.remove('active');
+                    }
+                } else {
+                    console.log('Section not found:', key);
+                }
+            });
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const isActive = link.getAttribute('data-tab') === tab;
+                link.classList.toggle('active', isActive);
+                if (isActive) {
+                    console.log('Active nav link:', link.textContent);
+                }
+            });
+        }
+
+        // Add click event listeners to nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tab = link.getAttribute('data-tab');
+                if (tab) {
+                    showTab(tab);
+                }
+            });
+        });
+
+        // Initialize
+        showTab('overview');
+        console.log('Dashboard initialized');
+    </script>
+</body>
+</html>

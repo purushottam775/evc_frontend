@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Sign Up | EV Charge</title>
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-container">
+      <a class="brand" href="../index.html" aria-label="Back to home">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text">EV Charge</span>
+      </a>
+
+      <section class="card auth-card">
+        <h1 class="auth-title">Create your account</h1>
+        <p class="auth-subtitle">User registration</p>
+
+        <form id="signupUserForm" class="form" novalidate>
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Full name" required />
+              <small class="error" data-for="name"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              <small class="error" data-for="email"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="phone">Phone <span class="optional">(optional)</span></label>
+              <input id="phone" name="phone_number" type="tel" placeholder="9876543210" maxlength="15" />
+              <small class="error" data-for="phone_number"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="vehicle_type">Vehicle Type <span class="optional">(optional)</span></label>
+              <input id="vehicle_type" name="vehicle_type" type="text" placeholder="e.g., 4-wheeler" maxlength="50" />
+              <small class="error" data-for="vehicle_type"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="vehicle_number">Vehicle Number <span class="optional">(optional)</span></label>
+              <input id="vehicle_number" name="vehicle_number" type="text" placeholder="MH12AB1234" maxlength="20" />
+              <small class="error" data-for="vehicle_number"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row input-wrap">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" placeholder="••••••••" minlength="6" required />
+              <span class="toggle-pass" data-target="password" aria-label="Show password">👁️</span>
+              <small class="error" data-for="password"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row input-wrap">
+              <label for="confirm">Confirm Password</label>
+              <input id="confirm" name="confirm" type="password" placeholder="••••••••" minlength="6" required />
+              <span class="toggle-pass" data-target="confirm" aria-label="Show password">👁️</span>
+              <small class="error" data-for="confirm"></small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary full">Create Account</button>
+        </form>
+
+        <p class="auth-cta">Are you an admin? <a href="./signup-admin.html">Sign up here</a></p>
+        <p class="auth-cta">Already have an account? <a href="./login.html">Login</a></p>
+      </section>
+
+      <footer class="auth-footer">
+        <small>© <span id="year"></span> EV Charge</small>
+      </footer>
+    </main>
+
+    <script src="../assets/js/auth.js"></script>
+  </body>
+  </html>

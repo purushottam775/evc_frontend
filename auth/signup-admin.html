@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Sign Up | EV Charge</title>
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-container">
+      <a class="brand" href="../index.html" aria-label="Back to home">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text">EV Charge</span>
+      </a>
+
+      <section class="card auth-card">
+        <h1 class="auth-title">Create admin account</h1>
+        <p class="auth-subtitle">Admin registration</p>
+
+        <form id="signupAdminForm" class="form" novalidate>
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Full name" required />
+              <small class="error" data-for="name"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              <small class="error" data-for="email"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="adminRole">Role</label>
+              <select id="adminRole" name="adminRole" required>
+                <option value="station manager">Station Manager</option>
+                <option value="super admin">Super Admin</option>
+              </select>
+              <small class="error" data-for="adminRole"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row input-wrap">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" placeholder="••••••••" minlength="6" required />
+              <span class="toggle-pass" data-target="password" aria-label="Show password">👁️</span>
+              <small class="error" data-for="password"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row input-wrap">
+              <label for="confirm">Confirm Password</label>
+              <input id="confirm" name="confirm" type="password" placeholder="••••••••" minlength="6" required />
+              <span class="toggle-pass" data-target="confirm" aria-label="Show password">👁️</span>
+              <small class="error" data-for="confirm"></small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary full">Create Admin</button>
+        </form>
+
+        <p class="auth-cta">Want to sign up as a user? <a href="./signup-user.html">Go here</a></p>
+        <p class="auth-cta">Already have an account? <a href="./login.html">Login</a></p>
+      </section>
+
+      <footer class="auth-footer">
+        <small>© <span id="year"></span> EV Charge</small>
+      </footer>
+    </main>
+
+    <script src="../assets/js/auth.js"></script>
+  </body>
+  </html>
+

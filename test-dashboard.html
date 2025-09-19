@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Test</title>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .nav-link { cursor: pointer; padding: 10px; border: 1px solid #ccc; margin: 5px; }
+        .nav-link.active { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Dashboard Test</h1>
+    
+    <div>
+        <button class="nav-link active" data-tab="overview">Overview</button>
+        <button class="nav-link" data-tab="stations">Stations</button>
+        <button class="nav-link" data-tab="slots">Slots</button>
+        <button class="nav-link" data-tab="bookings">Bookings</button>
+        <button class="nav-link" data-tab="users">Users</button>
+        <button class="nav-link" data-tab="history">History</button>
+    </div>
+    
+    <div class="tab-content active" id="overviewSection">
+        <h2>Overview Section</h2>
+        <p>This is the overview content.</p>
+    </div>
+    
+    <div class="tab-content" id="stationsSection">
+        <h2>Stations Section</h2>
+        <p>This is the stations content.</p>
+    </div>
+    
+    <div class="tab-content" id="slotsSection">
+        <h2>Slots Section</h2>
+        <p>This is the slots content.</p>
+    </div>
+    
+    <div class="tab-content" id="bookingsSection">
+        <h2>Bookings Section</h2>
+        <p>This is the bookings content.</p>
+    </div>
+    
+    <div class="tab-content" id="usersSection">
+        <h2>Users Section</h2>
+        <p>This is the users content.</p>
+    </div>
+    
+    <div class="tab-content" id="historySection">
+        <h2>History Section</h2>
+        <p>This is the history content.</p>
+    </div>
+    
+    <script>
+        // Test tab switching
+        const sections = {
+            overview: document.getElementById('overviewSection'),
+            stations: document.getElementById('stationsSection'),
+            slots: document.getElementById('slotsSection'),
+            bookings: document.getElementById('bookingsSection'),
+            users: document.getElementById('usersSection'),
+            history: document.getElementById('historySection')
+        };
+
+        function showTab(tab) {
+            console.log('Switching to tab:', tab);
+            
+            // Hide all sections
+            Object.entries(sections).forEach(([key, element]) => {
+                if (element) {
+                    if (key === tab) {
+                        element.style.display = 'block';
+                        element.classList.add('active');
+                        console.log('Showing section:', key);
+                    } else {
+                        element.style.display = 'none';
+                        element.classList.remove('active');
+                    }
+                } else {
+                    console.log('Section not found:', key);
+                }
+            });
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const isActive = link.getAttribute('data-tab') === tab;
+                link.classList.toggle('active', isActive);
+                if (isActive) {
+                    console.log('Active nav link:', link.textContent);
+                }
+            });
+        }
+
+        // Add click event listeners to nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tab = link.getAttribute('data-tab');
+                if (tab) {
+                    showTab(tab);
+                }
+            });
+        });
+
+        // Initialize
+        showTab('overview');
+    </script>
+</body>
+</html>

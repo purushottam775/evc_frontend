@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Slots API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; }
+        .result { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Slots API Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Check if server is running</h2>
+        <button onclick="testServer()">Test Server</button>
+        <div id="serverResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: Test slots endpoint (no auth)</h2>
+        <button onclick="testSlotsNoAuth()">Test Slots (No Auth)</button>
+        <div id="slotsNoAuthResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 3: Test slots endpoint (with fake token)</h2>
+        <button onclick="testSlotsWithAuth()">Test Slots (With Auth)</button>
+        <div id="slotsAuthResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 4: Test slots by station</h2>
+        <button onclick="testSlotsByStation()">Test Slots by Station</button>
+        <div id="slotsByStationResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 5: Test admin login and slots</h2>
+        <button onclick="testAdminLogin()">Test Admin Login</button>
+        <div id="adminLoginResult" class="result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000';
+        
+        async function testServer() {
+            const result = document.getElementById('serverResult');
+            try {
+                const response = await fetch(`${API_BASE}/`);
+                const data = await response.text();
+                result.innerHTML = `<div class="success">✅ Server is running: ${data}</div>`;
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Server error: ${error.message}</div>`;
+            }
+        }
+        
+        async function testSlotsNoAuth() {
+            const result = document.getElementById('slotsNoAuthResult');
+            try {
+                const response = await fetch(`${API_BASE}/api/slots`);
+                const data = await response.json();
+                result.innerHTML = `<div class="error">❌ Expected auth error: ${data.message}</div>`;
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+        
+        async function testSlotsWithAuth() {
+            const result = document.getElementById('slotsAuthResult');
+            try {
+                const response = await fetch(`${API_BASE}/api/slots`, {
+                    headers: {
+                        'Authorization': 'Bearer fake-token',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const data = await response.json();
+                result.innerHTML = `<div class="error">❌ Expected auth error: ${data.message}</div>`;
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Network error: ${error.message}</div>`;
+            }
+        }
+        
+        async function testSlotsByStation() {
+            const result = document.getElementById('slotsByStationResult');
+            try {
+                const response = await fetch(`${API_BASE}/api/slots/station/3`);
+                const data = await response.json();
+                result.innerHTML = `<div class="success">✅ Slots by station: ${JSON.stringify(data, null, 2)}</div>`;
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+        
+        async function testAdminLogin() {
+            const result = document.getElementById('adminLoginResult');
+            try {
+                // Try to login as admin
+                const loginResponse = await fetch(`${API_BASE}/api/admins/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@example.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                if (loginResponse.ok) {
+                    const loginData = await loginResponse.json();
+                    localStorage.setItem('admin_token', loginData.token);
+                    
+                    // Now test slots with real token
+                    const slotsResponse = await fetch(`${API_BASE}/api/slots`, {
+                        headers: {
+                            'Authorization': `Bearer ${loginData.token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    if (slotsResponse.ok) {
+                        const slotsData = await slotsResponse.json();
+                        result.innerHTML = `<div class="success">✅ Admin login successful! Slots: ${JSON.stringify(slotsData, null, 2)}</div>`;
+                    } else {
+                        const errorData = await slotsResponse.json();
+                        result.innerHTML = `<div class="error">❌ Slots error: ${errorData.message}</div>`;
+                    }
+                } else {
+                    const errorData = await loginResponse.json();
+                    result.innerHTML = `<div class="error">❌ Login failed: ${errorData.message}</div>`;
+                }
+            } catch (error) {
+                result.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | EV Charge</title>
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-container">
+      <a class="brand" href="../index.html" aria-label="Back to home">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text">EV Charge</span>
+      </a>
+
+      <section class="card auth-card">
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-subtitle">Login to continue</p>
+
+        <form id="loginForm" class="form" novalidate>
+          <div class="role-toggle" role="radiogroup" aria-label="Login as">
+            <label class="chip">
+              <input type="radio" name="role" value="user" checked />
+              <span>User</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="role" value="admin" />
+              <span>Admin</span>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+              <small class="error" data-for="email"></small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-row input-wrap">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" placeholder="••••••••" minlength="6" required />
+              <span class="toggle-pass" data-target="password" aria-label="Show password">👁️</span>
+              <small class="error" data-for="password"></small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary full">Login</button>
+        </form>
+
+        <p class="auth-cta">No account? <a href="./signup-user.html">User Sign Up</a> · <a href="./signup-admin.html">Admin Sign Up</a></p>
+      </section>
+
+      <footer class="auth-footer">
+        <small>© <span id="year"></span> EV Charge</small>
+      </footer>
+    </main>
+
+    <script src="../assets/js/auth.js"></script>
+  </body>
+  </html>
+

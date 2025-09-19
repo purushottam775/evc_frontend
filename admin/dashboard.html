@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | EV Charge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/modern.css" />
+    <link rel="stylesheet" href="./dashboard.css" />
+  </head>
+  <body>
+    <!-- Modern Navbar -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a class="brand" href="../index.html">
+          <div class="brand-icon">⚡</div>
+          <span class="brand-text">EV Charge Admin</span>
+        </a>
+        <div class="nav-links">
+          <a href="#" id="logoutBtn" class="logout">Logout</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title">Admin Panel</div>
+        </div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#" class="nav-link active" data-tab="overview">
+              <span class="nav-icon">📊</span>
+              <span>Overview</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tab="stations">
+              <span class="nav-icon">🏢</span>
+              <span>Stations</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tab="slots">
+              <span class="nav-icon">🔌</span>
+              <span>Slots</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tab="bookings">
+              <span class="nav-icon">📅</span>
+              <span>Bookings</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tab="users">
+              <span class="nav-icon">👥</span>
+              <span>Users</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tab="history">
+              <span class="nav-icon">📋</span>
+              <span>History</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="dashboard-header">
+          <h1 class="dashboard-title">Admin Console</h1>
+          <p class="dashboard-subtitle">Manage your EV charging system</p>
+        </div>
+        <!-- Overview Section -->
+        <section class="card tab-content active" id="overviewSection">
+          <div class="card-header">
+            <h2 class="card-title">
+              <span class="card-icon">📊</span>
+              System Overview
+            </h2>
+          </div>
+          <div id="overviewStats" class="table-container">
+            <!-- Overview stats will be populated here -->
+          </div>
+        </section>
+
+        <!-- Stations Section -->
+        <section class="card tab-content" id="stationsSection">
+          <div class="card-header">
+            <h2 class="card-title">
+              <span class="card-icon">🏢</span>
+              Manage Stations
+            </h2>
+          </div>
+          <form id="stationForm" class="form-inline">
+            <input type="hidden" id="station_id" name="station_id" />
+            <div class="form-group">
+              <label class="form-label">Station Name</label>
+              <input id="station_name" name="station_name" class="form-input" placeholder="Enter station name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location</label>
+              <input id="location" name="location" class="form-input" placeholder="Enter location" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Total Slots</label>
+              <input id="total_slots" name="total_slots" type="number" class="form-input" placeholder="Number of slots" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Charging Type</label>
+              <select id="charging_type" name="charging_type" class="form-select" required>
+                <option value="">Select charging type</option>
+                <option value="fast">Fast Charging</option>
+                <option value="slow">Slow Charging</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select id="station_status" name="station_status" class="form-select" required>
+                <option value="">Select status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary" type="submit">
+                <span>💾</span>
+                Save Station
+              </button>
+              <button class="btn btn-outline" type="button" id="resetStation">
+                <span>🔄</span>
+                Reset
+              </button>
+            </div>
+          </form>
+          <div id="stationsList" class="table-container">
+            <!-- Stations list will be populated here -->
+          </div>
+        </section>
+
+        <!-- Slots Section -->
+        <section class="card tab-content" id="slotsSection">
+          <div class="card-header">
+            <h2 class="card-title">
+              <span class="card-icon">🔌</span>
+              Manage Slots
+            </h2>
+          </div>
+          <form id="slotForm" class="form-inline">
+            <input type="hidden" id="slot_id" name="slot_id" />
+            <div class="form-group">
+              <label class="form-label">Station ID</label>
+              <input id="slot_station_id" name="station_id" type="number" class="form-input" placeholder="Enter station ID" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Slot Number</label>
+              <input id="slot_number" name="slot_number" type="number" class="form-input" placeholder="Enter slot number" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select id="slot_status" name="slot_status" class="form-select" required>
+                <option value="">Select status</option>
+                <option value="available">Available</option>
+                <option value="booked">Booked</option>
+                <option value="maintenance">Maintenance</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <button class="btn btn-primary" type="submit">
+                <span>💾</span>
+                Save Slot
+              </button>
+              <button class="btn btn-outline" type="button" id="resetSlot">
+                <span>🔄</span>
+                Reset
+              </button>
+            </div>
+          </form>
+          <div class="form-inline">
+            <div class="form-group">
+              <label class="form-label">Filter by Station ID</label>
+              <input id="filter_station_id" type="number" class="form-input" placeholder="Enter station ID" />
+            </div>
+            <div class="form-group">
+              <button class="btn btn-outline" id="loadSlots">
+                <span>👁️</span>
+                Load Slots
+              </button>
+            </div>
+          </div>
+          <div id="slotsList" class="table-container">
+            <!-- Slots list will be populated here -->
+          </div>
+        </section>
+
+        <!-- Bookings Section -->
+        <section class="card tab-content" id="bookingsSection">
+          <div class="card-header">
+            <h2 class="card-title">
+              <span class="card-icon">📅</span>
+              Pending Bookings
+            </h2>
+          </div>
+          <div id="bookingsList" class="table-container">
+            <!-- Pending bookings will be populated here -->
+          </div>
+        </section>
+
+        <!-- Users Section -->
+        <section class="card tab-content" id="usersSection">
+          <div class="card-header">
+            <h2 class="card-title">
+              <span class="card-icon">👥</span>
+              User Management
+            </h2>
+          </div>
+          <div id="usersList" class="table-container">
+            <!-- Users list will be populated here -->
+          </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="card tab-content" id="historySection">
+          <div class="card-header">
+            <h2 class="card-title">
+              <span class="card-icon">📋</span>
+              Booking History
+            </h2>
+          </div>
+          <div class="form-inline">
+            <div class="form-group">
+              <label class="form-label">Filter by User ID</label>
+              <input id="history_user_id" type="number" class="form-input" placeholder="Enter user ID (optional)" />
+            </div>
+            <div class="form-group">
+              <button class="btn btn-outline" id="loadHistory">
+                <span>🔍</span>
+                Load History
+              </button>
+            </div>
+          </div>
+          <div id="historyList" class="table-container">
+            <!-- Booking history will be populated here -->
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../assets/js/admin.js"></script>
+  </body>
+  </html>
+

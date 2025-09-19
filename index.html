@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EV Slot Management | Book Your Charging Slot</title>
+    <meta name="description" content="Find stations, check availability, and book EV charging slots easily." />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%26%23⚡%3B%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Primary">
+        <a href="#home" class="brand" aria-label="EV Slot Management home">
+          <span class="brand-icon" aria-hidden="true">⚡</span>
+          <span class="brand-text">EV Charge</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#stations">Stations</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="./auth/login.html">Login</a></li>
+          <li><a href="./auth/signup.html">Sign Up</a></li>
+          <li><a class="btn btn-primary" href="#cta">Book Now</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section id="home" class="section hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>Charge smarter. Book your EV slot in seconds.</h1>
+            <p>Discover nearby stations, view live availability, and reserve a charging slot that fits your schedule.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#cta">Get Started</a>
+              <a class="btn btn-outline" href="#features">Learn More</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="card card-stats">
+              <div class="stat">
+                <span class="stat-value">120+</span>
+                <span class="stat-label">Stations</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">98%</span>
+                <span class="stat-label">On-time</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">4.8★</span>
+                <span class="stat-label">User Rating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="section">
+        <div class="container">
+          <h2 class="section-title">Why use EV Charge?</h2>
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon">🔎</div>
+              <h3>Find Nearby</h3>
+              <p>Search and filter stations by connector type, speed, and pricing.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon">📅</div>
+              <h3>Reserve Slots</h3>
+              <p>Real-time availability ensures you always charge when you arrive.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon">💳</div>
+              <h3>Easy Payments</h3>
+              <p>Secure checkout with saved methods and instant receipts.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon">📈</div>
+              <h3>Usage Insights</h3>
+              <p>Track charging history, costs, and carbon savings over time.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how" class="section section-alt">
+        <div class="container">
+          <h2 class="section-title">How it works</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <h3>Browse stations</h3>
+                <p>Use filters to find the perfect charger for your EV.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <h3>Select time</h3>
+                <p>Pick a slot that suits your trip and lock it in.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <h3>Charge and go</h3>
+                <p>Arrive, plug in, and get notified when you’re ready to roll.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Stations CTA -->
+      <section id="stations" class="section">
+        <div class="container">
+          <div class="cta card">
+            <div class="cta-copy">
+              <h2>Explore stations near you</h2>
+              <p>View connectors, speeds, and live occupancy before you head out.</p>
+            </div>
+            <a class="btn btn-primary" href="#cta">Find Stations</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section id="cta" class="section section-accent">
+        <div class="container cta-grid">
+          <div>
+            <h2>Ready to book your charging slot?</h2>
+            <p>Create an account or sign in to reserve a time that works for you.</p>
+          </div>
+          <div class="cta-actions">
+              <a class="btn btn-light" href="./auth/login.html">Login</a>
+              <a class="btn btn-dark" href="./auth/signup-user.html">User Sign Up</a>
+              <a class="btn btn-outline" href="./auth/signup-admin.html">Admin Sign Up</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section">
+        <div class="container">
+          <h2 class="section-title">Get in touch</h2>
+          <form class="contact-form" onsubmit="return false;">
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-icon" aria-hidden="true">⚡</span>
+            <span class="brand-text">EV Charge</span>
+          </div>
+          <p class="muted">Smart reservations for faster, greener journeys.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+            <a href="#stations">Stations</a>
+            <a href="#contact">Contact</a>
+            <a href="./auth/login.html">Login</a>
+            <a href="./auth/signup-user.html">User Sign Up</a>
+            <a href="./auth/signup-admin.html">Admin Sign Up</a>
+        </nav>
+        <div class="footer-extra">
+          <div class="socials" aria-label="Social links">
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="GitHub">{ }</a>
+          </div>
+          <small class="muted">© <span id="year"></span> EV Charge</small>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./assets/js/app.js"></script>
+  </body>
+  </html>
+
